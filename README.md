@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Frontend Admin Dashboard
 
-## Getting Started
+A responsive Admin Dashboard built using Next.js, TypeScript, Material UI (MUI), Zustand, and DummyJSON APIs.
 
-First, run the development server:
+This project includes authentication, protected routes, users management, products management, pagination, search, and responsive UI components.
+
+---
+
+# Features
+
+## Authentication
+- Login page using Material UI
+- Authentication using DummyJSON API
+- Token-based authentication
+- Protected dashboard routes
+- Logout functionality
+
+## Users Module
+- Users list page
+- Pagination
+- Search functionality
+- Responsive MUI table
+- Single user details page
+
+## Products Module
+- Products list page
+- Pagination
+- Product search
+- Category filtering
+- Responsive product cards
+- Single product details page
+
+## State Management
+- Zustand for global state management
+- Separate stores for:
+  - Authentication
+  - Users
+  - Products
+
+## UI/UX
+- Fully responsive design
+- Material UI components
+- Clean dashboard layout
+- Navigation support
+
+---
+
+# Tech Stack
+
+- Next.js
+- TypeScript
+- Material UI (MUI)
+- Zustand
+- DummyJSON API
+
+---
+
+# Installation
+
+## Clone Repository
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/YOUR_USERNAME/frontend-admin-dashboard.git
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Navigate to Project Folder
+```
+cd frontend-admin-dashboard
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Install Dependencies
+```
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Run Development Server
+```
+npm run dev
+```
 
-## Learn More
+## Open the application in browser:
+```
+http://localhost:3000
+```
 
-To learn more about Next.js, take a look at the following resources:
+# API Endpoints Used
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Authentication
+```
+https://dummyjson.com/auth/login
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Users API
+```
+https://dummyjson.com/users
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Products API
+```
+https://dummyjson.com/products
+```
