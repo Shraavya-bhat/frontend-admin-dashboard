@@ -9,6 +9,10 @@ interface ProductStore {
 
   loading: boolean;
 
+// Caching products in Zustand helps
+// avoid unnecessary API calls and
+// improves performance/user experience.
+
   fetchProducts: (
     limit?: number,
     skip?: number

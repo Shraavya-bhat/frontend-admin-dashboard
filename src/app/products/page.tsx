@@ -1,6 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  useState,
+  useMemo,
+} from "react";
 
 import {
   AppBar,
@@ -15,6 +19,7 @@ import {
   CardMedia,
   Pagination,
   TextField,
+  MenuItem,
 } from "@mui/material";
 
 import { useRouter } from "next/navigation";
@@ -39,6 +44,9 @@ export default function ProductsPage() {
 
   const [page, setPage] = useState(1);
 
+  const [category, setCategory] =
+    useState("all");
+
   const limit = 9;
 
   useEffect(() => {
@@ -52,6 +60,30 @@ export default function ProductsPage() {
 
     router.push("/login");
   };
+
+  const filteredProducts = useMemo(() => {
+    return products.filter((product) => {
+      const matchesSearch =
+        product.title
+          .toLowerCase()
+          .includes(search.toLowerCase());
+
+      const matchesCategory =
+        category === "all" ||
+        product.category === category;
+
+      return (
+        matchesSearch && matchesCategory
+      );
+    });
+  }, [products, search, category]);
+
+  const categories = [
+    "all",
+    ...new Set(
+      products.map((p) => p.category)
+    ),
+  ];
 
   if (loading) {
     return (
@@ -122,76 +154,121 @@ export default function ProductsPage() {
           Products List
         </Typography>
 
-        <TextField
-          fullWidth
-          label="Search Products"
-          sx={{
-            mb: 4,
-            backgroundColor: "white",
-          }}
-          value={search}
-          onChange={(e) =>
-            setSearch(e.target.value)
-          }
-        />
+        <Grid
+          container
+          spacing={2}
+          mb={4}
+        >
+          <Grid size={{ xs: 12, md: 6 }}>
+            <TextField
+              fullWidth
+              label="Search Products"
+              sx={{
+                backgroundColor: "white",
+              }}
+              value={search}
+              onChange={(e) =>
+                setSearch(e.target.value)
+              }
+            />
+          </Grid>
+
+          <Grid size={{ xs: 12, md: 6 }}>
+            <TextField
+              select
+              fullWidth
+              label="Filter by Category"
+              sx={{
+                backgroundColor: "white",
+              }}
+              value={category}
+              onChange={(e) =>
+                setCategory(e.target.value)
+              }
+            >
+              {categories.map((cat) => (
+                <MenuItem
+                  key={cat}
+                  value={cat}
+                >
+                  {cat}
+                </MenuItem>
+              ))}
+            </TextField>
+          </Grid>
+        </Grid>
 
         <Grid container spacing={3}>
-          {products
-            .filter((product) =>
-              product.title
-                .toLowerCase()
-                .includes(search.toLowerCase())
-            )
-            .map((product) => (
-              <Grid
-                size={{ xs: 12, sm: 6, md: 4 }}
-                key={product.id}
+          {filteredProducts.map((product) => (
+            <Grid
+              size={{ xs: 12, sm: 6, md: 4 }}
+              key={product.id}
+            >
+              <Card
+                sx={{
+                  borderRadius: 3,
+                  cursor: "pointer",
+                  height: "100%",
+                }}
+                onClick={() =>
+                  router.push(
+                    `/products/${product.id}`
+                  )
+                }
               >
-                <Card
-                  sx={{
-                    borderRadius: 3,
-                    cursor: "pointer",
-                    height: "100%",
-                  }}
-                  onClick={() =>
-                    router.push(
-                      `/products/${product.id}`
-                    )
-                  }
-                >
-                  <CardMedia
-                    component="img"
-                    height="220"
-                    image={product.thumbnail}
-                    alt={product.title}
-                  />
+                <Box
+  sx={{
+    height: 220,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#fff",
+    overflow: "hidden",
+    p: 2,
+  }}
+>
+  <CardMedia
+    component="img"
+    image={product.thumbnail}
+    alt={product.title}
+    sx={{
+      maxHeight: "100%",
+      maxWidth: "100%",
+      objectFit: "contain",
+    }}
+  />
+</Box>
 
-                  <CardContent>
-                    <Typography
-                      variant="h6"
-                      fontWeight="bold"
-                      mb={1}
-                    >
-                      {product.title}
-                    </Typography>
+                <CardContent>
+                  <Typography
+                    variant="h6"
+                    fontWeight="bold"
+                    mb={1}
+                  >
+                    {product.title}
+                  </Typography>
 
-                    <Typography
-                      color="text.secondary"
-                      mb={1}
-                    >
-                      {product.category}
-                    </Typography>
+                  <Typography
+                    color="text.secondary"
+                    mb={1}
+                  >
+                    {product.category}
+                  </Typography>
 
-                    <Typography
-                      variant="h6"
-                      color="primary"
-                    >
-                      ${product.price}
-                    </Typography>
-                  </CardContent>
-                </Card>
-              </Grid>
-            ))}
+                  <Typography mb={1}>
+                    ⭐ Rating: {product.rating}
+                  </Typography>
+
+                  <Typography
+                    variant="h6"
+                    color="primary"
+                  >
+                    ${product.price}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          ))}
         </Grid>
 
         <Box

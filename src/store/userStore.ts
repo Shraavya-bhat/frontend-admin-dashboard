@@ -7,6 +7,10 @@ interface UserState {
   loading: boolean;
   total: number;
 
+// Caching products in Zustand helps
+// avoid unnecessary API calls and
+// improves performance/user experience.
+
   fetchUsers: (
     limit: number,
     skip: number

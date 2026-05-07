@@ -82,12 +82,29 @@ export default function SingleProductPage() {
           borderRadius: 3,
         }}
       >
-        <CardMedia
-          component="img"
-          height="350"
-          image={product.thumbnail}
-          alt={product.title}
-        />
+        <Box
+  sx={{
+    display: "flex",
+    gap: 2,
+    overflowX: "auto",
+    p: 2,
+  }}
+>
+  {product.images?.map(
+    (image: string, index: number) => (
+      <CardMedia
+        key={index}
+        component="img"
+        image={image}
+        alt={product.title}
+        sx={{
+          width: 250,
+          borderRadius: 2,
+        }}
+      />
+    )
+  )}
+</Box>
 
         <CardContent>
           <Typography

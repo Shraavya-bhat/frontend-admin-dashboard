@@ -99,3 +99,14 @@ https://dummyjson.com/users
 ```
 https://dummyjson.com/products
 ```
+
+## Folder Structure
+
+```txt
+src/
+ ├── app/
+ ├── components/
+ ├── store/
+ ├── services/
+ ├── types/
+```
