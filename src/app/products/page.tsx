@@ -25,7 +25,14 @@ import {
   InputAdornment,
 } from "@mui/material";
 
-import { Search, ShoppingCart, Dashboard, People, Logout, Star } from "@mui/icons-material";
+import {
+  Search,
+  ShoppingCart,
+  Dashboard,
+  People,
+  Logout,
+  Star,
+} from "@mui/icons-material";
 
 import { useRouter } from "next/navigation";
 
@@ -94,30 +101,17 @@ export default function ProductsPage() {
       <Box
         sx={{
           minHeight: "100vh",
-          background: "var(--background)",
+          background: "#F8FAFC",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
         }}
       >
-        <Box sx={{ textAlign: "center" }}>
-          <CircularProgress
-            size={60}
-            sx={{
-              color: "var(--secondary)",
-              mb: 2,
-            }}
-          />
-          <Typography
-            variant="h6"
-            sx={{
-              color: "rgba(255, 255, 255, 0.8)",
-              fontWeight: "bold",
-            }}
-          >
-            Loading Products...
-          </Typography>
-        </Box>
+        <CircularProgress
+          sx={{
+            color: "#0B1F4D",
+          }}
+        />
       </Box>
     );
   }
@@ -126,25 +120,14 @@ export default function ProductsPage() {
     <Box
       sx={{
         minHeight: "100vh",
-        background: "var(--background)",
-        position: "relative",
-        "&::before": {
-          content: '""',
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: "url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><defs><pattern id=\"products-pattern\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\"><circle cx=\"25\" cy=\"25\" r=\"1\" fill=\"rgba(255,255,255,0.03)\"/><circle cx=\"75\" cy=\"75\" r=\"1\" fill=\"rgba(255,255,255,0.03)\"/><circle cx=\"50\" cy=\"10\" r=\"0.5\" fill=\"rgba(255,255,255,0.03)\"/><circle cx=\"90\" cy=\"40\" r=\"0.5\" fill=\"rgba(255,255,255,0.03)\"/></pattern></defs><rect width=\"100\" height=\"100\" fill=\"url(%23products-pattern)\"/></svg>')",
-          pointerEvents: "none",
-        },
+        background: "#F8FAFC",
       }}
     >
       <AppBar
         position="static"
         sx={{
-          background: "#ffffff",
-          borderBottom: "1px solid rgba(15, 23, 42, 0.08)",
+          background: "#FFFFFF",
+          borderBottom: "1px solid #E2E8F0",
           boxShadow: "none",
         }}
       >
@@ -154,20 +137,25 @@ export default function ProductsPage() {
             justifyContent: "space-between",
           }}
         >
-          <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 2,
+            }}
+          >
             <Avatar
               sx={{
-                background: "var(--primary)",
-                width: 40,
-                height: 40,
+                backgroundColor: "#0B1F4D",
               }}
             >
-              <ShoppingCart sx={{ color: "white" }} />
+              <ShoppingCart />
             </Avatar>
+
             <Typography
               variant="h6"
               sx={{
-                color: "#0f172a",
+                color: "#0B1F4D",
                 fontWeight: "bold",
               }}
             >
@@ -175,20 +163,19 @@ export default function ProductsPage() {
             </Typography>
           </Box>
 
-          <Box sx={{ display: "flex", gap: 1 }}>
+          <Box sx={{ display: "flex", gap: 2 }}>
             <Button
               variant="outlined"
+              onClick={() =>
+                router.push("/dashboard")
+              }
               sx={{
-                borderColor: "rgba(15, 23, 42, 0.15)",
-                color: "#0f172a",
+                borderColor: "#CBD5E1",
+                color: "#0B1F4D",
                 borderRadius: "25px",
                 textTransform: "none",
-                '&:hover': {
-                  borderColor: "var(--primary)",
-                  backgroundColor: "rgba(37, 99, 235, 0.08)",
-                },
+                fontWeight: "bold",
               }}
-              onClick={() => router.push("/dashboard")}
             >
               <Dashboard sx={{ mr: 1 }} />
               Dashboard
@@ -196,17 +183,16 @@ export default function ProductsPage() {
 
             <Button
               variant="outlined"
+              onClick={() =>
+                router.push("/users")
+              }
               sx={{
-                borderColor: "rgba(15, 23, 42, 0.15)",
-                color: "#0f172a",
+                borderColor: "#CBD5E1",
+                color: "#0B1F4D",
                 borderRadius: "25px",
                 textTransform: "none",
-                '&:hover': {
-                  borderColor: "var(--primary)",
-                  backgroundColor: "rgba(37, 99, 235, 0.08)",
-                },
+                fontWeight: "bold",
               }}
-              onClick={() => router.push("/users")}
             >
               <People sx={{ mr: 1 }} />
               Users
@@ -214,17 +200,18 @@ export default function ProductsPage() {
 
             <Button
               variant="contained"
+              onClick={handleLogout}
               sx={{
+                backgroundColor: "#0B1F4D",
                 borderRadius: "25px",
                 textTransform: "none",
                 px: 3,
-                backgroundColor: "var(--primary)",
-                color: "white",
-                '&:hover': {
-                  backgroundColor: '#1d4ed8',
+                fontWeight: "bold",
+
+                "&:hover": {
+                  backgroundColor: "#14213D",
                 },
               }}
-              onClick={handleLogout}
             >
               <Logout sx={{ mr: 1 }} />
               Logout
@@ -234,74 +221,57 @@ export default function ProductsPage() {
       </AppBar>
 
       <Box sx={{ p: 4 }}>
-        <Box sx={{ mb: 4 }} className="fade-in-up">
-          <Typography
-            variant="h3"
-            sx={{
-              fontWeight: "900",
-              mb: 2,
-              color: "#0f172a",
-              textAlign: "center",
-            }}
-          >
-            Products Catalog
-          </Typography>
+        <Typography
+          variant="h2"
+          sx={{
+            textAlign: "center",
+            fontWeight: "900",
+            color: "#0B1F4D",
+            mb: 1,
+          }}
+        >
+          Products Catalog
+        </Typography>
 
-          <Typography
-            variant="h6"
-            sx={{
-              color: "rgba(15, 23, 42, 0.8)",
-              textAlign: "center",
-              mb: 4,
-            }}
-          >
-            Discover and manage your product inventory
-          </Typography>
-        </Box>
+        <Typography
+          sx={{
+            textAlign: "center",
+            color: "#475569",
+            mb: 5,
+            fontSize: "18px",
+          }}
+        >
+          Discover and manage your product inventory
+        </Typography>
 
         <Grid
           container
           spacing={3}
-          sx={{ mb: 4 }}
-          className="fade-in-up"
+          sx={{ mb: 5 }}
         >
           <Grid size={{ xs: 12, md: 6 }}>
             <TextField
               fullWidth
-              label="Search Products"
+              placeholder="Search Products"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  backgroundColor: "rgba(255, 255, 255, 0.98)",
-                  borderRadius: "25px",
-                  border: "1px solid rgba(15, 23, 42, 0.12)",
-                  boxShadow: "0 10px 24px rgba(15, 23, 42, 0.06)",
-                  "& fieldset": {
-                    border: "none",
-                  },
-                  "&:hover": {
-                    boxShadow: "0 12px 28px rgba(37, 99, 235, 0.12)",
-                  },
-                  "&.Mui-focused": {
-                    boxShadow: "0 0 0 4px rgba(37, 99, 235, 0.12)",
-                  },
-                },
-                "& .MuiInputLabel-root": {
-                  color: "rgba(15, 23, 42, 0.8)",
-                  "&.Mui-focused": {
-                    color: "var(--primary)",
-                  },
-                },
-                "& .MuiOutlinedInput-input": {
-                  color: "#0f172a",
-                },
-              }}
-              startAdornment={
-                <InputAdornment position="start">
-                  <Search sx={{ color: "rgba(15, 23, 42, 0.65)" }} />
-                </InputAdornment>
+              onChange={(e) =>
+                setSearch(e.target.value)
               }
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Search />
+                  </InputAdornment>
+                ),
+              }}
+              sx={{
+                "& .MuiOutlinedInput-root":
+                  {
+                    borderRadius: "18px",
+                    backgroundColor:
+                      "#FFFFFF",
+                  },
+              }}
             />
           </Grid>
 
@@ -309,46 +279,23 @@ export default function ProductsPage() {
             <TextField
               select
               fullWidth
-              label="Filter by Category"
               value={category}
-              onChange={(e) => setCategory(e.target.value)}
+              onChange={(e) =>
+                setCategory(e.target.value)
+              }
               sx={{
-                "& .MuiOutlinedInput-root": {
-                  backgroundColor: "rgba(255, 255, 255, 0.98)",
-                  borderRadius: "25px",
-                  border: "1px solid rgba(15, 23, 42, 0.12)",
-                  boxShadow: "0 10px 24px rgba(15, 23, 42, 0.06)",
-                  "& fieldset": {
-                    border: "none",
+                "& .MuiOutlinedInput-root":
+                  {
+                    borderRadius: "18px",
+                    backgroundColor:
+                      "#FFFFFF",
                   },
-                  "&:hover": {
-                    boxShadow: "0 12px 28px rgba(37, 99, 235, 0.12)",
-                  },
-                  "&.Mui-focused": {
-                    boxShadow: "0 0 0 4px rgba(37, 99, 235, 0.12)",
-                  },
-                },
-                "& .MuiInputLabel-root": {
-                  color: "rgba(15, 23, 42, 0.8)",
-                  "&.Mui-focused": {
-                    color: "var(--primary)",
-                  },
-                },
-                "& .MuiSelect-select": {
-                  color: "#0f172a",
-                },
-                "& .MuiOutlinedInput-input": {
-                  color: "#0f172a",
-                },
               }}
             >
               {categories.map((cat) => (
                 <MenuItem
                   key={cat}
                   value={cat}
-                  sx={{
-                    textTransform: "capitalize",
-                  }}
                 >
                   {cat}
                 </MenuItem>
@@ -357,47 +304,49 @@ export default function ProductsPage() {
           </Grid>
         </Grid>
 
-        <Grid container spacing={3} className="fade-in-up">
+        <Grid container spacing={4}>
           {filteredProducts.map((product) => (
             <Grid
-              size={{ xs: 12, sm: 6, md: 4 }}
+              size={{
+                xs: 12,
+                sm: 6,
+                md: 4,
+              }}
               key={product.id}
             >
               <Card
-                className="glass hover-lift"
+                onClick={() =>
+                  router.push(
+                    `/products/${product.id}`
+                  )
+                }
                 sx={{
-                  borderRadius: "var(--border-radius)",
+                  borderRadius: "24px",
+                  overflow: "hidden",
                   cursor: "pointer",
                   height: "100%",
-                  transition: "var(--transition)",
-                  border: "1px solid rgba(15, 23, 42, 0.08)",
-                  overflow: "hidden",
-                  position: "relative",
-                  "&::before": {
-                    content: '""',
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: "4px",
-                    background: "rgba(37, 99, 235, 0.12)",
-                  },
+                  backgroundColor:
+                    "#FFFFFF",
+                  border:
+                    "1px solid #E2E8F0",
+                  transition: "0.3s",
+
                   "&:hover": {
-                    transform: "translateY(-8px)",
-                    boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+                    transform:
+                      "translateY(-8px)",
+                    boxShadow: 8,
                   },
                 }}
-                onClick={() => router.push(`/products/${product.id}`)}
               >
                 <Box
                   sx={{
-                    height: 220,
+                    height: 240,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    background: "#f8fafc",
-                    overflow: "hidden",
-                    p: 2,
+                    backgroundColor:
+                      "#FFFFFF",
+                    p: 3,
                     position: "relative",
                   }}
                 >
@@ -409,20 +358,17 @@ export default function ProductsPage() {
                       maxHeight: "100%",
                       maxWidth: "100%",
                       objectFit: "contain",
-                      transition: "var(--transition)",
-                      "&:hover": {
-                        transform: "scale(1.05)",
-                      },
                     }}
                   />
+
                   <Chip
                     label={`${product.discountPercentage}% OFF`}
-                    size="small"
                     sx={{
                       position: "absolute",
-                      top: 10,
-                      right: 10,
-                      background: "var(--primary)",
+                      top: 16,
+                      right: 16,
+                      backgroundColor:
+                        "#0B1F4D",
                       color: "white",
                       fontWeight: "bold",
                     }}
@@ -434,11 +380,8 @@ export default function ProductsPage() {
                     variant="h6"
                     sx={{
                       fontWeight: "bold",
+                      color: "#0B1F4D",
                       mb: 1,
-                      color: "#0f172a",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
                     }}
                   >
                     {product.title}
@@ -446,41 +389,66 @@ export default function ProductsPage() {
 
                   <Chip
                     label={product.category}
-                    size="small"
                     sx={{
                       mb: 2,
-                      background: "rgba(37, 99, 235, 0.12)",
-                      color: "#0f172a",
+                      backgroundColor:
+                        "#E2E8F0",
+                      textTransform:
+                        "capitalize",
                       fontWeight: "bold",
-                      textTransform: "capitalize",
                     }}
                   />
 
-                  <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                    <Star sx={{ color: "#f59e0b", mr: 0.5 }} />
-                    <Typography sx={{ color: "rgba(15, 23, 42, 0.78)" }}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                    }}
+                  >
+                    <Star
+                      sx={{
+                        color: "#F59E0B",
+                        mr: 1,
+                      }}
+                    />
+
+                    <Typography>
                       {product.rating}
                     </Typography>
                   </Box>
 
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
                     <Typography
                       variant="h5"
                       sx={{
                         fontWeight: "bold",
-                        color: "#0f172a",
+                        color: "#0B1F4D",
                       }}
                     >
                       ${product.price}
                     </Typography>
+
                     <Typography
                       sx={{
-                        textDecoration: "line-through",
-                        color: "rgba(15, 23, 42, 0.5)",
-                        fontSize: "0.9rem",
+                        textDecoration:
+                          "line-through",
+                        color: "#94A3B8",
                       }}
                     >
-                      ${(product.price / (1 - product.discountPercentage / 100)).toFixed(2)}
+                      $
+                      {(
+                        product.price /
+                        (1 -
+                          product.discountPercentage /
+                            100)
+                      ).toFixed(2)}
                     </Typography>
                   </Box>
                 </CardContent>
@@ -495,24 +463,13 @@ export default function ProductsPage() {
             display: "flex",
             justifyContent: "center",
           }}
-          className="fade-in-up"
         >
           <Pagination
             count={Math.ceil(total / limit)}
             page={page}
-            onChange={(_, value) => setPage(value)}
-            sx={{
-              "& .MuiPaginationItem-root": {
-                color: "rgba(15, 23, 42, 0.78)",
-                "&.Mui-selected": {
-                  background: "var(--primary)",
-                  color: "white",
-                  "&:hover": {
-                    background: "#1d4ed8",
-                  },
-                },
-              },
-            }}
+            onChange={(_, value) =>
+              setPage(value)
+            }
           />
         </Box>
       </Box>

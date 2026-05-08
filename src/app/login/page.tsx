@@ -78,29 +78,19 @@ export default function LoginPage() {
       }}
     >
       <Card
-        className="glass fade-in-up"
+        className="fade-in-up"
         sx={{
           width: { xs: "100%", sm: 460 },
           maxWidth: 480,
           borderRadius: "var(--border-radius)",
-          boxShadow: "var(--card-shadow)",
-          border: "1px solid rgba(148, 163, 184, 0.18)",
+          boxShadow: "0 4px 6px rgba(0, 0, 0, 0.07)",
+          border: "1px solid rgba(15, 23, 42, 0.08)",
           position: "relative",
           overflow: "hidden",
+          backgroundColor: "#ffffff",
         }}
       >
-        <Box
-          sx={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 120,
-            background: "linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.96))",
-            zIndex: 0,
-          }}
-        />
-        <CardContent sx={{ position: "relative", zIndex: 1, p: { xs: 4, sm: 5 }, pt: 8 }}>
+        <CardContent sx={{ position: "relative", zIndex: 1, p: { xs: 4, sm: 5 } }}>
           <Box sx={{ textAlign: "center", mb: 4 }}>
             <Avatar
               sx={{
@@ -119,12 +109,12 @@ export default function LoginPage() {
               sx={{
                 fontWeight: "bold",
                 mb: 1,
-                color: "var(--foreground)",
+                color: "#0f172a",
               }}
             >
               Admin Login
             </Typography>
-            <Typography sx={{ color: "rgba(15, 23, 42, 0.76)", fontSize: "1rem" }}>
+            <Typography sx={{ color: "#0f172a", fontSize: "1rem" }}>
               Sign in to access your dashboard
             </Typography>
           </Box>
@@ -267,21 +257,21 @@ export default function LoginPage() {
               mt: 4,
               p: 3,
               borderRadius: "18px",
-              backgroundColor: "rgba(15, 23, 42, 0.04)",
-              border: "1px solid rgba(15, 23, 42, 0.08)",
+              backgroundColor: "#f8fafc",
+              border: "1px solid rgba(15, 23, 42, 0.1)",
               textAlign: "center",
             }}
           >
             <Typography
               sx={{
-                color: "rgba(15, 23, 42, 0.9)",
+                color: "#0f172a",
                 fontWeight: "bold",
                 mb: 1,
               }}
             >
               Demo Credentials:
             </Typography>
-            <Typography sx={{ color: "rgba(255, 255, 255, 0.8)", fontSize: "0.9rem" }}>
+            <Typography sx={{ color: "#0f172a", fontSize: "0.9rem" }}>
               Username: <strong>emilys</strong>
               <br />
               Password: <strong>emilyspass</strong>
