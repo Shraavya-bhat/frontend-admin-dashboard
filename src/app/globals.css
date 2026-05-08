@@ -1,27 +1,25 @@
 :root {
-  /* Over-the-top gradient backgrounds */
-  --background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #1a1a2e 100%);
-  --foreground: #ffffff;
-  --primary: #ff6b6b;
-  --primary-dark: #ee5a52;
-  --secondary: #4ecdc4;
-  --accent: #45b7d1;
-  --tertiary: #f9ca24;
-  --card-bg: rgba(255, 255, 255, 0.98);
-  --card-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), 0 15px 30px -10px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --secondary: #0ea5e9;
+  --accent: #ea580c;
+  --tertiary: #16a34a;
+  --card-bg: rgba(255, 255, 255, 0.94);
+  --card-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
   --border-radius: 20px;
-  --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  --glow: 0 0 20px rgba(255, 107, 107, 0.3);
-  --glow-secondary: 0 0 20px rgba(78, 205, 196, 0.3);
-  --glow-accent: 0 0 20px rgba(69, 183, 209, 0.3);
+  --transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --glow: 0 0 25px rgba(37, 99, 235, 0.12);
+  --glow-secondary: 0 0 25px rgba(14, 165, 233, 0.12);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #1a1a2e 100%);
-    --foreground: #ffffff;
-    --card-bg: rgba(15, 15, 35, 0.95);
-    --card-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 15px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --card-bg: rgba(255, 255, 255, 0.96);
+    --card-shadow: 0 25px 70px rgba(15, 23, 42, 0.08);
   }
 }
 
@@ -42,8 +40,7 @@ body {
   flex-direction: column;
   color: var(--foreground);
   background: var(--background);
-  background-attachment: fixed;
-  font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
@@ -53,14 +50,10 @@ body {
 body::before {
   content: '';
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background:
-    radial-gradient(circle at 20% 80%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(78, 205, 196, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 40% 40%, rgba(69, 183, 209, 0.1) 0%, transparent 50%);
+    radial-gradient(circle at 15% 85%, rgba(15, 23, 42, 0.06) 0%, transparent 48%),
+    radial-gradient(circle at 80% 20%, rgba(15, 23, 42, 0.04) 0%, transparent 45%);
   pointer-events: none;
   z-index: -1;
 }
@@ -178,9 +171,9 @@ a:hover {
 /* Glass morphism - enhanced */
 .glass {
   background: var(--card-bg);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(148, 163, 184, 0.18);
   box-shadow: var(--card-shadow);
   position: relative;
 }
@@ -188,18 +181,15 @@ a:hover {
 .glass::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
   border-radius: inherit;
   pointer-events: none;
 }
 
 /* Gradient text - enhanced */
 .gradient-text {
-  background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -209,181 +199,159 @@ a:hover {
 .gradient-text::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+  inset: 0;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: shimmer 2s infinite;
+  animation: shimmer 2.5s infinite;
   mix-blend-mode: overlay;
 }
 
-/* Hover effects - over the top */
+/* Hover effects */
 .hover-lift {
   transition: var(--transition);
   position: relative;
 }
 
 .hover-lift:hover {
-  transform: translateY(-15px) scale(1.02);
-  box-shadow: 0 35px 70px -15px rgba(0, 0, 0, 0.4), var(--glow);
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 35px 70px -16px rgba(15, 23, 42, 0.35), var(--glow);
 }
 
 .hover-glow:hover {
-  box-shadow: var(--glow), var(--glow-secondary), var(--glow-accent);
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.12), 0 12px 30px rgba(14, 165, 233, 0.1);
 }
 
-/* Button enhancements - dramatic */
+/* Button enhancements */
 .btn-gradient {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  background: var(--primary);
   border: none;
   color: white;
   transition: var(--transition);
   position: relative;
   overflow: hidden;
-  box-shadow: var(--glow);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.18);
 }
 
 .btn-gradient::before {
   content: '';
   position: absolute;
   top: 0;
-  left: -100%;
+  left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-  transition: left 0.5s;
+  background: rgba(255, 255, 255, 0.15);
+  opacity: 0;
+  transition: opacity 0.35s ease;
 }
 
 .btn-gradient:hover {
-  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-  transform: translateY(-5px) scale(1.05);
-  box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4), var(--glow);
+  background: #1d4ed8;
+  transform: translateY(-2px) scale(1.01);
 }
 
 .btn-gradient:hover::before {
-  left: 100%;
+  opacity: 1;
 }
 
 .btn-rainbow {
-  background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent), var(--tertiary));
-  background-size: 400% 400%;
-  animation: rainbow 3s ease infinite;
+  background: var(--primary);
   border: none;
   color: white;
   transition: var(--transition);
 }
 
 .btn-rainbow:hover {
-  animation-duration: 0.5s;
-  transform: scale(1.1);
-  box-shadow: 0 0 30px rgba(255, 107, 107, 0.6);
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.14);
 }
 
 /* Input field fixes - high visibility */
 .MuiTextField-root .MuiOutlinedInput-root {
-  background: rgba(255, 255, 255, 0.95) !important;
-  backdrop-filter: blur(20px) !important;
-  border-radius: 15px !important;
-  border: 2px solid rgba(255, 107, 107, 0.3) !important;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+  background: #ffffff !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06) !important;
   transition: var(--transition) !important;
 }
 
 .MuiTextField-root .MuiOutlinedInput-root:hover {
-  border-color: var(--primary) !important;
-  box-shadow: 0 12px 40px rgba(255, 107, 107, 0.2) !important;
-  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.3) !important;
 }
 
 .MuiTextField-root .MuiOutlinedInput-root.Mui-focused {
   border-color: var(--primary) !important;
-  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.3), 0 15px 45px rgba(255, 107, 107, 0.2) !important;
-  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
 }
 
 .MuiTextField-root .MuiInputLabel-root {
-  color: rgba(0, 0, 0, 0.7) !important;
+  color: rgba(15, 23, 42, 0.65) !important;
   font-weight: 600 !important;
 }
 
 .MuiTextField-root .MuiInputLabel-root.Mui-focused {
   color: var(--primary) !important;
-  font-weight: 700 !important;
 }
 
 .MuiTextField-root .MuiOutlinedInput-input {
-  color: rgba(0, 0, 0, 0.9) !important;
+  color: #0f172a !important;
   font-weight: 500 !important;
 }
 
 .MuiSelect-select {
-  color: rgba(0, 0, 0, 0.9) !important;
+  color: #0f172a !important;
 }
 
 /* Table enhancements */
 .MuiTableHead-root .MuiTableCell-root {
-  background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
-  color: white !important;
+  background: #f8fafc !important;
+  color: #0f172a !important;
   font-weight: 700 !important;
   font-size: 1rem !important;
   text-transform: uppercase !important;
-  letter-spacing: 1px !important;
-  border-bottom: none !important;
-  position: relative;
+  letter-spacing: 0.5px !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
 }
 
 .MuiTableHead-root .MuiTableCell-root::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--tertiary));
+  display: none;
 }
 
 .MuiTableBody-root .MuiTableRow-root {
   transition: var(--transition) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
 }
 
 .MuiTableBody-root .MuiTableRow-root:hover {
-  background: rgba(255, 107, 107, 0.05) !important;
-  transform: scale(1.01) !important;
-  box-shadow: 0 5px 15px rgba(255, 107, 107, 0.1) !important;
+  background: rgba(37, 99, 235, 0.08) !important;
 }
 
 .MuiTableBody-root .MuiTableCell-root {
-  color: rgba(255, 255, 255, 0.9) !important;
+  color: #0f172a !important;
   font-weight: 500 !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
 }
 
 /* Pagination enhancement */
 .MuiPagination-root .MuiPaginationItem-root {
-  color: rgba(255, 255, 255, 0.8) !important;
+  color: #0f172a !important;
   font-weight: 600 !important;
   transition: var(--transition) !important;
 }
 
 .MuiPagination-root .MuiPaginationItem-root:hover {
-  background: rgba(255, 107, 107, 0.2) !important;
-  transform: scale(1.1) !important;
+  background: rgba(37, 99, 235, 0.12) !important;
 }
 
 .MuiPagination-root .MuiPaginationItem-root.Mui-selected {
-  background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
+  background: var(--primary) !important;
   color: white !important;
-  box-shadow: var(--glow) !important;
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.18) !important;
 }
 
 .MuiPagination-root .MuiPaginationItem-root.Mui-selected:hover {
-  background: linear-gradient(135deg, var(--primary-dark), var(--accent)) !important;
-  box-shadow: 0 0 25px var(--glow) !important;
+  background: #1d4ed8 !important;
 }
 
 /* Card enhancements */
@@ -391,45 +359,37 @@ a:hover {
   transition: var(--transition) !important;
   position: relative !important;
   overflow: hidden !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
 }
 
 .MuiCard-root::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
-  opacity: 0;
-  transition: var(--transition);
-}
-
-.MuiCard-root:hover::before {
-  opacity: 1;
+  display: none;
 }
 
 /* Avatar enhancements */
 .MuiAvatar-root {
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08) !important;
   transition: var(--transition) !important;
 }
 
 .MuiAvatar-root:hover {
-  transform: scale(1.1) !important;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3) !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12) !important;
 }
 
 /* Chip enhancements */
 .MuiChip-root {
   font-weight: 600 !important;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05) !important;
   transition: var(--transition) !important;
+  background: #f8fafc !important;
+  color: #0f172a !important;
 }
 
 .MuiChip-root:hover {
-  transform: scale(1.05) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2) !important;
+  transform: scale(1.02) !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1) !important;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -438,19 +398,19 @@ a:hover {
   }
 
   .MuiTextField-root .MuiOutlinedInput-root {
-    background: rgba(30, 41, 59, 0.95) !important;
-    border-color: rgba(255, 107, 107, 0.4) !important;
+    background: rgba(15, 23, 42, 0.95) !important;
+    border-color: rgba(148, 163, 184, 0.24) !important;
   }
 
   .MuiTextField-root .MuiInputLabel-root {
-    color: rgba(255, 255, 255, 0.8) !important;
+    color: rgba(226, 232, 240, 0.85) !important;
   }
 
   .MuiTextField-root .MuiOutlinedInput-input {
-    color: rgba(255, 255, 255, 0.9) !important;
+    color: #e2e8f0 !important;
   }
 
   .MuiSelect-select {
-    color: rgba(255, 255, 255, 0.9) !important;
+    color: #e2e8f0 !important;
   }
 }

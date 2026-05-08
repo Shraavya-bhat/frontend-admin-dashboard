@@ -49,9 +49,8 @@ export default function DashboardPage() {
       <AppBar
         position="static"
         sx={{
-          background: "rgba(255, 255, 255, 0.1)",
-          backdropFilter: "blur(20px)",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.2)",
+          background: "#ffffff",
+          borderBottom: "1px solid rgba(15, 23, 42, 0.08)",
           boxShadow: "none",
         }}
       >
@@ -64,19 +63,17 @@ export default function DashboardPage() {
           <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
             <Avatar
               sx={{
-                background: "linear-gradient(135deg, var(--primary), var(--secondary))",
+                background: "var(--primary)",
                 width: 40,
                 height: 40,
               }}
             >
-              <DashboardIcon />
+              <DashboardIcon sx={{ color: "white" }} />
             </Avatar>
             <Typography
               variant="h6"
               sx={{
-                background: "linear-gradient(135deg, #fff, #e0e7ff)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
+                color: "#0f172a",
                 fontWeight: "bold",
               }}
             >
@@ -88,13 +85,13 @@ export default function DashboardPage() {
             <Button
               variant="outlined"
               sx={{
-                borderColor: "rgba(255, 255, 255, 0.3)",
-                color: "white",
+                borderColor: "rgba(15, 23, 42, 0.15)",
+                color: "#0f172a",
                 borderRadius: "25px",
                 textTransform: "none",
-                "&:hover": {
+                '&:hover': {
                   borderColor: "var(--primary)",
-                  backgroundColor: "rgba(99, 102, 241, 0.1)",
+                  backgroundColor: "rgba(37, 99, 235, 0.08)",
                 },
               }}
               onClick={() => router.push("/users")}
@@ -106,13 +103,13 @@ export default function DashboardPage() {
             <Button
               variant="outlined"
               sx={{
-                borderColor: "rgba(255, 255, 255, 0.3)",
-                color: "white",
+                borderColor: "rgba(15, 23, 42, 0.15)",
+                color: "#0f172a",
                 borderRadius: "25px",
                 textTransform: "none",
-                "&:hover": {
-                  borderColor: "var(--secondary)",
-                  backgroundColor: "rgba(245, 158, 11, 0.1)",
+                '&:hover': {
+                  borderColor: "var(--primary)",
+                  backgroundColor: "rgba(37, 99, 235, 0.08)",
                 },
               }}
               onClick={() => router.push("/products")}
@@ -123,11 +120,15 @@ export default function DashboardPage() {
 
             <Button
               variant="contained"
-              className="btn-gradient"
               sx={{
                 borderRadius: "25px",
                 textTransform: "none",
                 px: 3,
+                backgroundColor: "var(--primary)",
+                color: "white",
+                '&:hover': {
+                  backgroundColor: '#1d4ed8',
+                },
               }}
               onClick={handleLogout}
             >
@@ -144,10 +145,7 @@ export default function DashboardPage() {
             sx={{
               fontWeight: "900",
               mb: 3,
-              background: "linear-gradient(135deg, #fff, #e0e7ff)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              textShadow: "0 0 40px rgba(255, 255, 255, 0.3)",
+              color: "#0f172a",
             }}
           >
             Welcome to Admin Dashboard
@@ -156,7 +154,7 @@ export default function DashboardPage() {
           <Typography
             variant="h6"
             sx={{
-              color: "rgba(255, 255, 255, 0.8)",
+              color: "rgba(15, 23, 42, 0.8)",
               maxWidth: "600px",
               mx: "auto",
               lineHeight: 1.6,
@@ -177,7 +175,7 @@ export default function DashboardPage() {
                 height: "100%",
                 cursor: "pointer",
                 transition: "var(--transition)",
-                border: "1px solid rgba(255, 255, 255, 0.2)",
+                border: "1px solid rgba(15, 23, 42, 0.08)",
                 position: "relative",
                 overflow: "hidden",
                 "&::before": {
@@ -187,7 +185,7 @@ export default function DashboardPage() {
                   left: 0,
                   right: 0,
                   height: "4px",
-                  background: "linear-gradient(90deg, var(--accent), var(--primary))",
+                  background: "rgba(37, 99, 235, 0.12)",
                 },
                 "&:hover": {
                   transform: "translateY(-8px)",
@@ -203,8 +201,8 @@ export default function DashboardPage() {
                     height: 100,
                     mx: "auto",
                     mb: 3,
-                    background: "linear-gradient(135deg, var(--accent), var(--primary))",
-                    boxShadow: "0 8px 32px rgba(16, 185, 129, 0.3)",
+                    background: "var(--primary)",
+                    boxShadow: "0 8px 20px rgba(37, 99, 235, 0.15)",
                     fontSize: "2.5rem",
                   }}
                 >
@@ -215,15 +213,13 @@ export default function DashboardPage() {
                   sx={{
                     fontWeight: "bold",
                     mb: 2,
-                    background: "linear-gradient(135deg, var(--accent), var(--primary))",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
+                    color: "#0f172a",
                   }}
                 >
                   Users Section
                 </Typography>
 
-                <Typography sx={{ color: "rgba(255, 255, 255, 0.8)", lineHeight: 1.6, fontSize: "1.1rem" }}>
+                <Typography sx={{ color: "rgba(15, 23, 42, 0.76)", lineHeight: 1.6, fontSize: "1.1rem" }}>
                   Manage users data, search users, and view complete profiles.
                   Advanced filtering and real-time updates for efficient user management.
                 </Typography>
@@ -267,8 +263,8 @@ export default function DashboardPage() {
                     height: 100,
                     mx: "auto",
                     mb: 3,
-                    background: "linear-gradient(135deg, var(--secondary), var(--accent))",
-                    boxShadow: "0 8px 32px rgba(245, 158, 11, 0.3)",
+                    background: "var(--primary)",
+                    boxShadow: "0 8px 20px rgba(37, 99, 235, 0.15)",
                     fontSize: "2.5rem",
                   }}
                 >
@@ -279,15 +275,13 @@ export default function DashboardPage() {
                   sx={{
                     fontWeight: "bold",
                     mb: 2,
-                    background: "linear-gradient(135deg, var(--secondary), var(--accent))",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
+                    color: "#0f172a",
                   }}
                 >
                   Products Section
                 </Typography>
 
-                <Typography sx={{ color: "rgba(255, 255, 255, 0.8)", lineHeight: 1.6, fontSize: "1.1rem" }}>
+                <Typography sx={{ color: "rgba(15, 23, 42, 0.76)", lineHeight: 1.6, fontSize: "1.1rem" }}>
                   Browse products, categories, pricing, and product details.
                   Comprehensive inventory management with advanced search capabilities.
                 </Typography>

@@ -143,9 +143,8 @@ export default function ProductsPage() {
       <AppBar
         position="static"
         sx={{
-          background: "rgba(255, 255, 255, 0.1)",
-          backdropFilter: "blur(20px)",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.2)",
+          background: "#ffffff",
+          borderBottom: "1px solid rgba(15, 23, 42, 0.08)",
           boxShadow: "none",
         }}
       >
@@ -158,19 +157,17 @@ export default function ProductsPage() {
           <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
             <Avatar
               sx={{
-                background: "linear-gradient(135deg, var(--secondary), var(--accent))",
+                background: "var(--primary)",
                 width: 40,
                 height: 40,
               }}
             >
-              <ShoppingCart />
+              <ShoppingCart sx={{ color: "white" }} />
             </Avatar>
             <Typography
               variant="h6"
               sx={{
-                background: "linear-gradient(135deg, #fff, #e0e7ff)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
+                color: "#0f172a",
                 fontWeight: "bold",
               }}
             >
@@ -182,13 +179,13 @@ export default function ProductsPage() {
             <Button
               variant="outlined"
               sx={{
-                borderColor: "rgba(255, 255, 255, 0.3)",
-                color: "white",
+                borderColor: "rgba(15, 23, 42, 0.15)",
+                color: "#0f172a",
                 borderRadius: "25px",
                 textTransform: "none",
-                "&:hover": {
+                '&:hover': {
                   borderColor: "var(--primary)",
-                  backgroundColor: "rgba(99, 102, 241, 0.1)",
+                  backgroundColor: "rgba(37, 99, 235, 0.08)",
                 },
               }}
               onClick={() => router.push("/dashboard")}
@@ -200,13 +197,13 @@ export default function ProductsPage() {
             <Button
               variant="outlined"
               sx={{
-                borderColor: "rgba(255, 255, 255, 0.3)",
-                color: "white",
+                borderColor: "rgba(15, 23, 42, 0.15)",
+                color: "#0f172a",
                 borderRadius: "25px",
                 textTransform: "none",
-                "&:hover": {
-                  borderColor: "var(--accent)",
-                  backgroundColor: "rgba(16, 185, 129, 0.1)",
+                '&:hover': {
+                  borderColor: "var(--primary)",
+                  backgroundColor: "rgba(37, 99, 235, 0.08)",
                 },
               }}
               onClick={() => router.push("/users")}
@@ -217,11 +214,15 @@ export default function ProductsPage() {
 
             <Button
               variant="contained"
-              className="btn-gradient"
               sx={{
                 borderRadius: "25px",
                 textTransform: "none",
                 px: 3,
+                backgroundColor: "var(--primary)",
+                color: "white",
+                '&:hover': {
+                  backgroundColor: '#1d4ed8',
+                },
               }}
               onClick={handleLogout}
             >
@@ -239,9 +240,7 @@ export default function ProductsPage() {
             sx={{
               fontWeight: "900",
               mb: 2,
-              background: "linear-gradient(135deg, #fff, #e0e7ff)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
+              color: "#0f172a",
               textAlign: "center",
             }}
           >
@@ -251,7 +250,7 @@ export default function ProductsPage() {
           <Typography
             variant="h6"
             sx={{
-              color: "rgba(255, 255, 255, 0.7)",
+              color: "rgba(15, 23, 42, 0.8)",
               textAlign: "center",
               mb: 4,
             }}
@@ -274,38 +273,35 @@ export default function ProductsPage() {
               onChange={(e) => setSearch(e.target.value)}
               sx={{
                 "& .MuiOutlinedInput-root": {
-                  backgroundColor: "var(--card-bg)",
-                  backdropFilter: "blur(20px)",
+                  backgroundColor: "rgba(255, 255, 255, 0.98)",
                   borderRadius: "25px",
-                  border: "1px solid rgba(255, 255, 255, 0.2)",
-                  boxShadow: "var(--card-shadow)",
+                  border: "1px solid rgba(15, 23, 42, 0.12)",
+                  boxShadow: "0 10px 24px rgba(15, 23, 42, 0.06)",
                   "& fieldset": {
                     border: "none",
                   },
                   "&:hover": {
-                    boxShadow: "0 8px 32px rgba(0, 0, 0, 0.1)",
+                    boxShadow: "0 12px 28px rgba(37, 99, 235, 0.12)",
                   },
                   "&.Mui-focused": {
-                    boxShadow: "0 8px 32px rgba(245, 158, 11, 0.2)",
+                    boxShadow: "0 0 0 4px rgba(37, 99, 235, 0.12)",
                   },
                 },
                 "& .MuiInputLabel-root": {
-                  color: "rgba(255, 255, 255, 0.7)",
+                  color: "rgba(15, 23, 42, 0.8)",
                   "&.Mui-focused": {
-                    color: "var(--secondary)",
+                    color: "var(--primary)",
                   },
                 },
                 "& .MuiOutlinedInput-input": {
-                  color: "white",
+                  color: "#0f172a",
                 },
               }}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Search sx={{ color: "rgba(255, 255, 255, 0.7)" }} />
-                  </InputAdornment>
-                ),
-              }}
+              startAdornment={
+                <InputAdornment position="start">
+                  <Search sx={{ color: "rgba(15, 23, 42, 0.65)" }} />
+                </InputAdornment>
+              }
             />
           </Grid>
 
@@ -318,32 +314,31 @@ export default function ProductsPage() {
               onChange={(e) => setCategory(e.target.value)}
               sx={{
                 "& .MuiOutlinedInput-root": {
-                  backgroundColor: "var(--card-bg)",
-                  backdropFilter: "blur(20px)",
+                  backgroundColor: "rgba(255, 255, 255, 0.98)",
                   borderRadius: "25px",
-                  border: "1px solid rgba(255, 255, 255, 0.2)",
-                  boxShadow: "var(--card-shadow)",
+                  border: "1px solid rgba(15, 23, 42, 0.12)",
+                  boxShadow: "0 10px 24px rgba(15, 23, 42, 0.06)",
                   "& fieldset": {
                     border: "none",
                   },
                   "&:hover": {
-                    boxShadow: "0 8px 32px rgba(0, 0, 0, 0.1)",
+                    boxShadow: "0 12px 28px rgba(37, 99, 235, 0.12)",
                   },
                   "&.Mui-focused": {
-                    boxShadow: "0 8px 32px rgba(245, 158, 11, 0.2)",
+                    boxShadow: "0 0 0 4px rgba(37, 99, 235, 0.12)",
                   },
                 },
                 "& .MuiInputLabel-root": {
-                  color: "rgba(255, 255, 255, 0.7)",
+                  color: "rgba(15, 23, 42, 0.8)",
                   "&.Mui-focused": {
-                    color: "var(--secondary)",
+                    color: "var(--primary)",
                   },
                 },
                 "& .MuiSelect-select": {
-                  color: "white",
+                  color: "#0f172a",
                 },
                 "& .MuiOutlinedInput-input": {
-                  color: "white",
+                  color: "#0f172a",
                 },
               }}
             >
@@ -375,7 +370,7 @@ export default function ProductsPage() {
                   cursor: "pointer",
                   height: "100%",
                   transition: "var(--transition)",
-                  border: "1px solid rgba(255, 255, 255, 0.2)",
+                  border: "1px solid rgba(15, 23, 42, 0.08)",
                   overflow: "hidden",
                   position: "relative",
                   "&::before": {
@@ -385,7 +380,7 @@ export default function ProductsPage() {
                     left: 0,
                     right: 0,
                     height: "4px",
-                    background: "linear-gradient(90deg, var(--secondary), var(--accent))",
+                    background: "rgba(37, 99, 235, 0.12)",
                   },
                   "&:hover": {
                     transform: "translateY(-8px)",
@@ -400,7 +395,7 @@ export default function ProductsPage() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    background: "linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05))",
+                    background: "#f8fafc",
                     overflow: "hidden",
                     p: 2,
                     position: "relative",
@@ -427,7 +422,7 @@ export default function ProductsPage() {
                       position: "absolute",
                       top: 10,
                       right: 10,
-                      background: "linear-gradient(135deg, var(--accent), var(--primary))",
+                      background: "var(--primary)",
                       color: "white",
                       fontWeight: "bold",
                     }}
@@ -440,7 +435,7 @@ export default function ProductsPage() {
                     sx={{
                       fontWeight: "bold",
                       mb: 1,
-                      color: "white",
+                      color: "#0f172a",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
                       whiteSpace: "nowrap",
@@ -454,16 +449,16 @@ export default function ProductsPage() {
                     size="small"
                     sx={{
                       mb: 2,
-                      background: "linear-gradient(135deg, var(--secondary), var(--accent))",
-                      color: "white",
+                      background: "rgba(37, 99, 235, 0.12)",
+                      color: "#0f172a",
                       fontWeight: "bold",
                       textTransform: "capitalize",
                     }}
                   />
 
                   <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                    <Star sx={{ color: "#fbbf24", mr: 0.5 }} />
-                    <Typography sx={{ color: "rgba(255, 255, 255, 0.8)" }}>
+                    <Star sx={{ color: "#f59e0b", mr: 0.5 }} />
+                    <Typography sx={{ color: "rgba(15, 23, 42, 0.78)" }}>
                       {product.rating}
                     </Typography>
                   </Box>
@@ -473,9 +468,7 @@ export default function ProductsPage() {
                       variant="h5"
                       sx={{
                         fontWeight: "bold",
-                        background: "linear-gradient(135deg, var(--secondary), var(--accent))",
-                        WebkitBackgroundClip: "text",
-                        WebkitTextFillColor: "transparent",
+                        color: "#0f172a",
                       }}
                     >
                       ${product.price}
@@ -483,7 +476,7 @@ export default function ProductsPage() {
                     <Typography
                       sx={{
                         textDecoration: "line-through",
-                        color: "rgba(255, 255, 255, 0.5)",
+                        color: "rgba(15, 23, 42, 0.5)",
                         fontSize: "0.9rem",
                       }}
                     >
@@ -510,12 +503,12 @@ export default function ProductsPage() {
             onChange={(_, value) => setPage(value)}
             sx={{
               "& .MuiPaginationItem-root": {
-                color: "rgba(255, 255, 255, 0.7)",
+                color: "rgba(15, 23, 42, 0.78)",
                 "&.Mui-selected": {
-                  background: "linear-gradient(135deg, var(--secondary), var(--accent))",
+                  background: "var(--primary)",
                   color: "white",
                   "&:hover": {
-                    background: "linear-gradient(135deg, var(--accent), var(--secondary))",
+                    background: "#1d4ed8",
                   },
                 },
               },

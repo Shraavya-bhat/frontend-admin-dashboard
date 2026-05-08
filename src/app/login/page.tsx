@@ -67,14 +67,12 @@ export default function LoginPage() {
         alignItems: "center",
         position: "relative",
         overflow: "hidden",
+        px: 2,
         "&::before": {
           content: '""',
           position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: "url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><defs><pattern id=\"login-pattern\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\"><circle cx=\"20\" cy=\"20\" r=\"2\" fill=\"rgba(255,255,255,0.1)\"/><circle cx=\"80\" cy=\"80\" r=\"2\" fill=\"rgba(255,255,255,0.1)\"/><circle cx=\"50\" cy=\"30\" r=\"1\" fill=\"rgba(255,255,255,0.1)\"/><circle cx=\"70\" cy=\"60\" r=\"1\" fill=\"rgba(255,255,255,0.1)\"/></pattern></defs><rect width=\"100\" height=\"100\" fill=\"url(%23login-pattern)\"/></svg>')",
+          inset: 0,
+          background: "radial-gradient(circle at 15% 25%, rgba(15, 23, 42, 0.06), transparent 18%), radial-gradient(circle at 85% 80%, rgba(15, 23, 42, 0.04), transparent 18%)",
           pointerEvents: "none",
         },
       }}
@@ -82,55 +80,57 @@ export default function LoginPage() {
       <Card
         className="glass fade-in-up"
         sx={{
-          width: { xs: "90%", sm: 450 },
+          width: { xs: "100%", sm: 460 },
+          maxWidth: 480,
           borderRadius: "var(--border-radius)",
           boxShadow: "var(--card-shadow)",
-          border: "1px solid rgba(255, 255, 255, 0.2)",
+          border: "1px solid rgba(148, 163, 184, 0.18)",
           position: "relative",
           overflow: "hidden",
-          "&::before": {
-            content: '""',
+        }}
+      >
+        <Box
+          sx={{
             position: "absolute",
             top: 0,
             left: 0,
             right: 0,
-            height: "4px",
-            background: "linear-gradient(90deg, var(--primary), var(--secondary), var(--accent))",
-          },
-        }}
-      >
-        <CardContent sx={{ p: 4 }}>
+            height: 120,
+            background: "linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.96))",
+            zIndex: 0,
+          }}
+        />
+        <CardContent sx={{ position: "relative", zIndex: 1, p: { xs: 4, sm: 5 }, pt: 8 }}>
           <Box sx={{ textAlign: "center", mb: 4 }}>
             <Avatar
               sx={{
-                width: 80,
-                height: 80,
+                width: 88,
+                height: 88,
                 mx: "auto",
-                mb: 2,
-                background: "linear-gradient(135deg, var(--primary), var(--secondary))",
-                boxShadow: "0 8px 32px rgba(99, 102, 241, 0.3)",
+                mb: 3,
+                background: "var(--primary)",
+                boxShadow: "0 16px 40px rgba(37, 99, 235, 0.12)",
               }}
             >
-              🔐
+              <Lock sx={{ color: "white" }} />
             </Avatar>
             <Typography
               variant="h4"
               sx={{
                 fontWeight: "bold",
                 mb: 1,
-                background: "linear-gradient(135deg, var(--primary), var(--secondary))",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
+                color: "var(--foreground)",
               }}
             >
               Admin Login
             </Typography>
-            <Typography sx={{ color: "rgba(255, 255, 255, 0.7)" }}>
+            <Typography sx={{ color: "rgba(15, 23, 42, 0.76)", fontSize: "1rem" }}>
               Sign in to access your dashboard
             </Typography>
           </Box>
 
           <TextField
+            variant="outlined"
             fullWidth
             label="Username"
             margin="normal"
@@ -138,39 +138,41 @@ export default function LoginPage() {
             onChange={(e) => setUsername(e.target.value)}
             sx={{
               "& .MuiOutlinedInput-root": {
-                backgroundColor: "rgba(255, 255, 255, 0.1)",
-                backdropFilter: "blur(10px)",
-                borderRadius: "12px",
+                backgroundColor: "rgba(255, 255, 255, 0.92)",
+                borderRadius: "16px",
+                border: "1px solid rgba(148, 163, 184, 0.35)",
+                boxShadow: "0 8px 20px rgba(15, 23, 42, 0.05)",
                 "& fieldset": {
-                  borderColor: "rgba(255, 255, 255, 0.2)",
+                  borderColor: "rgba(148, 163, 184, 0.35)",
                 },
                 "&:hover fieldset": {
-                  borderColor: "rgba(255, 255, 255, 0.4)",
+                  borderColor: "rgba(37, 99, 235, 0.45)",
                 },
                 "&.Mui-focused fieldset": {
-                  borderColor: "var(--primary)",
+                  borderColor: "var(--secondary)",
                 },
               },
               "& .MuiInputLabel-root": {
-                color: "rgba(255, 255, 255, 0.7)",
+                color: "rgba(15, 23, 42, 0.7)",
+                fontWeight: 600,
                 "&.Mui-focused": {
-                  color: "var(--primary)",
+                  color: "var(--secondary)",
                 },
               },
               "& .MuiOutlinedInput-input": {
-                color: "white",
+                color: "#0f172a",
+                fontWeight: 500,
               },
             }}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Person sx={{ color: "rgba(255, 255, 255, 0.7)" }} />
-                </InputAdornment>
-              ),
-            }}
+            startAdornment={
+              <InputAdornment position="start">
+                <Person sx={{ color: "rgba(15, 23, 42, 0.7)" }} />
+              </InputAdornment>
+            }
           />
 
           <TextField
+            variant="outlined"
             fullWidth
             label="Password"
             type={showPassword ? "text" : "password"}
@@ -179,72 +181,62 @@ export default function LoginPage() {
             onChange={(e) => setPassword(e.target.value)}
             sx={{
               "& .MuiOutlinedInput-root": {
-                backgroundColor: "rgba(255, 255, 255, 0.1)",
-                backdropFilter: "blur(10px)",
-                borderRadius: "12px",
+                backgroundColor: "rgba(255, 255, 255, 0.92)",
+                borderRadius: "16px",
+                border: "1px solid rgba(148, 163, 184, 0.35)",
+                boxShadow: "0 8px 20px rgba(15, 23, 42, 0.05)",
                 "& fieldset": {
-                  borderColor: "rgba(255, 255, 255, 0.2)",
+                  borderColor: "rgba(148, 163, 184, 0.35)",
                 },
                 "&:hover fieldset": {
-                  borderColor: "rgba(255, 255, 255, 0.4)",
+                  borderColor: "rgba(37, 99, 235, 0.45)",
                 },
                 "&.Mui-focused fieldset": {
-                  borderColor: "var(--primary)",
+                  borderColor: "var(--secondary)",
                 },
               },
               "& .MuiInputLabel-root": {
-                color: "rgba(255, 255, 255, 0.7)",
+                color: "rgba(15, 23, 42, 0.7)",
+                fontWeight: 600,
                 "&.Mui-focused": {
-                  color: "var(--primary)",
+                  color: "var(--secondary)",
                 },
               },
               "& .MuiOutlinedInput-input": {
-                color: "white",
+                color: "#0f172a",
+                fontWeight: 500,
               },
             }}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Lock sx={{ color: "rgba(255, 255, 255, 0.7)" }} />
-                </InputAdornment>
-              ),
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton
-                    onClick={() => setShowPassword(!showPassword)}
-                    sx={{ color: "rgba(255, 255, 255, 0.7)" }}
-                  >
-                    {showPassword ? <VisibilityOff /> : <Visibility />}
-                  </IconButton>
-                </InputAdornment>
-              ),
-            }}
+            startAdornment={
+              <InputAdornment position="start">
+                <Lock sx={{ color: "rgba(15, 23, 42, 0.7)" }} />
+              </InputAdornment>
+            }
+            endAdornment={
+              <InputAdornment position="end">
+                <IconButton
+                  onClick={() => setShowPassword(!showPassword)}
+                  sx={{ color: "rgba(15, 23, 42, 0.7)" }}
+                >
+                  {showPassword ? <VisibilityOff /> : <Visibility />}
+                </IconButton>
+              </InputAdornment>
+            }
           />
 
           <Button
             fullWidth
             variant="contained"
-            className="btn-gradient"
             sx={{
               mt: 3,
               py: 1.5,
               borderRadius: "25px",
               fontWeight: "bold",
               textTransform: "none",
-              position: "relative",
-              overflow: "hidden",
-              "&::before": {
-                content: '""',
-                position: "absolute",
-                top: 0,
-                left: "-100%",
-                width: "100%",
-                height: "100%",
-                background: "linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent)",
-                transition: "left 0.5s",
-              },
-              "&:hover::before": {
-                left: "100%",
+              backgroundColor: "var(--primary)",
+              color: "white",
+              '&:hover': {
+                backgroundColor: '#1d4ed8',
               },
             }}
             onClick={handleLogin}
@@ -255,13 +247,14 @@ export default function LoginPage() {
 
           <Button
             fullWidth
+            variant="text"
             sx={{
               mt: 2,
               borderRadius: "25px",
-              color: "rgba(255, 255, 255, 0.8)",
+              color: "rgba(15, 23, 42, 0.8)",
               textTransform: "none",
-              "&:hover": {
-                backgroundColor: "rgba(255, 255, 255, 0.1)",
+              '&:hover': {
+                backgroundColor: 'rgba(15, 23, 42, 0.05)',
               },
             }}
             onClick={() => router.push("/")}
@@ -272,16 +265,16 @@ export default function LoginPage() {
           <Box
             sx={{
               mt: 4,
-              p: 2,
-              borderRadius: "12px",
-              backgroundColor: "rgba(255, 255, 255, 0.1)",
-              backdropFilter: "blur(10px)",
+              p: 3,
+              borderRadius: "18px",
+              backgroundColor: "rgba(15, 23, 42, 0.04)",
+              border: "1px solid rgba(15, 23, 42, 0.08)",
               textAlign: "center",
             }}
           >
             <Typography
               sx={{
-                color: "rgba(255, 255, 255, 0.9)",
+                color: "rgba(15, 23, 42, 0.9)",
                 fontWeight: "bold",
                 mb: 1,
               }}

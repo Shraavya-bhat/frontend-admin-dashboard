@@ -83,7 +83,7 @@ export default function UsersPage() {
           <Typography
             variant="h6"
             sx={{
-              color: "rgba(255, 255, 255, 0.8)",
+              color: "rgba(15, 23, 42, 0.9)",
               fontWeight: "bold",
             }}
           >
@@ -115,9 +115,8 @@ export default function UsersPage() {
       <AppBar
         position="static"
         sx={{
-          background: "rgba(255, 255, 255, 0.1)",
-          backdropFilter: "blur(20px)",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.2)",
+          background: "#ffffff",
+          borderBottom: "1px solid rgba(15, 23, 42, 0.08)",
           boxShadow: "none",
         }}
       >
@@ -130,19 +129,17 @@ export default function UsersPage() {
           <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
             <Avatar
               sx={{
-                background: "linear-gradient(135deg, var(--accent), var(--primary))",
+                background: "var(--primary)",
                 width: 40,
                 height: 40,
               }}
             >
-              <People />
+              <People sx={{ color: "white" }} />
             </Avatar>
             <Typography
               variant="h6"
               sx={{
-                background: "linear-gradient(135deg, #fff, #e0e7ff)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
+                color: "#0f172a",
                 fontWeight: "bold",
               }}
             >
@@ -154,13 +151,13 @@ export default function UsersPage() {
             <Button
               variant="outlined"
               sx={{
-                borderColor: "rgba(255, 255, 255, 0.3)",
-                color: "white",
+                borderColor: "rgba(15, 23, 42, 0.15)",
+                color: "#0f172a",
                 borderRadius: "25px",
                 textTransform: "none",
-                "&:hover": {
+                '&:hover': {
                   borderColor: "var(--primary)",
-                  backgroundColor: "rgba(99, 102, 241, 0.1)",
+                  backgroundColor: "rgba(37, 99, 235, 0.08)",
                 },
               }}
               onClick={() => router.push("/dashboard")}
@@ -172,13 +169,13 @@ export default function UsersPage() {
             <Button
               variant="outlined"
               sx={{
-                borderColor: "rgba(255, 255, 255, 0.3)",
-                color: "white",
+                borderColor: "rgba(15, 23, 42, 0.15)",
+                color: "#0f172a",
                 borderRadius: "25px",
                 textTransform: "none",
-                "&:hover": {
-                  borderColor: "var(--secondary)",
-                  backgroundColor: "rgba(245, 158, 11, 0.1)",
+                '&:hover': {
+                  borderColor: "var(--primary)",
+                  backgroundColor: "rgba(37, 99, 235, 0.08)",
                 },
               }}
               onClick={() => router.push("/products")}
@@ -189,11 +186,15 @@ export default function UsersPage() {
 
             <Button
               variant="contained"
-              className="btn-gradient"
               sx={{
                 borderRadius: "25px",
                 textTransform: "none",
                 px: 3,
+                backgroundColor: "var(--primary)",
+                color: "white",
+                '&:hover': {
+                  backgroundColor: '#1d4ed8',
+                },
               }}
               onClick={handleLogout}
             >
@@ -211,9 +212,7 @@ export default function UsersPage() {
             sx={{
               fontWeight: "900",
               mb: 2,
-              background: "linear-gradient(135deg, #fff, #e0e7ff)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
+              color: "#0f172a",
               textAlign: "center",
             }}
           >
@@ -223,7 +222,7 @@ export default function UsersPage() {
           <Typography
             variant="h6"
             sx={{
-              color: "rgba(255, 255, 255, 0.7)",
+              color: "rgba(15, 23, 42, 0.8)",
               textAlign: "center",
               mb: 4,
             }}
@@ -245,23 +244,22 @@ export default function UsersPage() {
               display: "block",
               "& .MuiOutlinedInput-root": {
                 background: "rgba(255, 255, 255, 0.98) !important",
-                backdropFilter: "blur(25px) !important",
                 borderRadius: "30px !important",
-                border: "3px solid rgba(255, 107, 107, 0.4) !important",
-                boxShadow: "0 15px 45px rgba(0, 0, 0, 0.15), 0 0 20px rgba(255, 107, 107, 0.2) !important",
+                border: "1px solid rgba(15, 23, 42, 0.12) !important",
+                boxShadow: "0 12px 24px rgba(15, 23, 42, 0.06) !important",
                 transition: "var(--transition) !important",
                 "& fieldset": {
                   border: "none !important",
                 },
                 "&:hover": {
-                  borderColor: "var(--primary) !important",
-                  boxShadow: "0 20px 60px rgba(255, 107, 107, 0.3), 0 0 30px rgba(255, 107, 107, 0.3) !important",
-                  transform: "translateY(-3px) scale(1.02) !important",
+                  borderColor: "rgba(37, 99, 235, 0.3) !important",
+                  boxShadow: "0 16px 34px rgba(37, 99, 235, 0.12) !important",
+                  transform: "translateY(-1px) scale(1.01) !important",
                 },
                 "&.Mui-focused": {
                   borderColor: "var(--primary) !important",
-                  boxShadow: "0 0 0 4px rgba(255, 107, 107, 0.4), 0 25px 70px rgba(255, 107, 107, 0.3) !important",
-                  transform: "translateY(-5px) scale(1.03) !important",
+                  boxShadow: "0 0 0 4px rgba(37, 99, 235, 0.12) !important",
+                  transform: "translateY(-1px) scale(1.01) !important",
                 },
               },
               "& .MuiInputLabel-root": {
@@ -280,19 +278,17 @@ export default function UsersPage() {
                 padding: "16px 20px !important",
               },
             }}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Search
-                    sx={{
-                      color: "var(--primary) !important",
-                      fontSize: "1.5rem !important",
-                      mr: 1
-                    }}
-                  />
-                </InputAdornment>
-              ),
-            }}
+            startAdornment={
+              <InputAdornment position="start">
+                <Search
+                  sx={{
+                    color: "var(--primary) !important",
+                    fontSize: "1.5rem !important",
+                    mr: 1
+                  }}
+                />
+              </InputAdornment>
+            }
           />
         </Box>
 
@@ -302,7 +298,7 @@ export default function UsersPage() {
           sx={{
             borderRadius: "var(--border-radius)",
             overflow: "hidden",
-            border: "2px solid rgba(255, 107, 107, 0.3)",
+            border: "1px solid rgba(15, 23, 42, 0.12)",
             boxShadow: "var(--card-shadow)",
             position: "relative",
             "&::before": {
@@ -312,7 +308,7 @@ export default function UsersPage() {
               left: 0,
               right: 0,
               height: "6px",
-              background: "linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--tertiary))",
+              background: "rgba(37, 99, 235, 0.12)",
               borderRadius: "20px 20px 0 0",
             },
           }}
@@ -321,9 +317,9 @@ export default function UsersPage() {
             <TableHead>
               <TableRow
                 sx={{
-                  background: "linear-gradient(135deg, var(--primary), var(--primary-dark))",
+                  background: "#f8fafc",
                   "& th": {
-                    color: "white",
+                    color: "#0f172a",
                     fontWeight: "bold",
                     fontSize: "1rem",
                     borderBottom: "none",
@@ -353,30 +349,14 @@ export default function UsersPage() {
                       cursor: "pointer",
                       transition: "var(--transition)",
                       position: "relative",
-                      "&::before": {
-                        content: '""',
-                        position: "absolute",
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        background: "linear-gradient(135deg, rgba(255, 107, 107, 0.05), rgba(78, 205, 196, 0.05))",
-                        opacity: 0,
-                        transition: "var(--transition)",
-                        borderRadius: "12px",
-                        margin: "4px",
-                      },
                       "&:hover": {
-                        backgroundColor: "transparent !important",
-                        transform: "translateY(-8px) scale(1.02)",
-                        boxShadow: "0 20px 40px rgba(255, 107, 107, 0.2), 0 10px 20px rgba(78, 205, 196, 0.1)",
-                        "&::before": {
-                          opacity: 1,
-                        },
+                        backgroundColor: "rgba(37, 99, 235, 0.08) !important",
+                        transform: "translateY(-2px)",
+                        boxShadow: "0 10px 24px rgba(37, 99, 235, 0.12)",
                       },
                       "& td": {
-                        borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
-                        color: "rgba(255, 255, 255, 0.9)",
+                        borderBottom: "1px solid rgba(15, 23, 42, 0.08)",
+                        color: "rgba(15, 23, 42, 0.92)",
                         fontWeight: "500",
                         position: "relative",
                         zIndex: 1,
@@ -387,20 +367,15 @@ export default function UsersPage() {
                     <TableCell>
                       <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
                         <Avatar
-                          className="float"
                           sx={{
-                            background: "linear-gradient(135deg, var(--primary), var(--secondary))",
+                            background: "var(--primary)",
                             width: 50,
                             height: 50,
                             fontSize: "1.2rem",
                             fontWeight: "bold",
-                            boxShadow: "0 8px 25px rgba(255, 107, 107, 0.3)",
-                            border: "3px solid rgba(255, 255, 255, 0.2)",
+                            boxShadow: "0 8px 20px rgba(37, 99, 235, 0.15)",
+                            border: "2px solid rgba(15, 23, 42, 0.08)",
                             transition: "var(--transition)",
-                            "&:hover": {
-                              transform: "scale(1.2) rotate(5deg)",
-                              boxShadow: "0 15px 40px rgba(255, 107, 107, 0.5)",
-                            },
                           }}
                         >
                           {user.firstName[0]}{user.lastName[0]}
@@ -409,10 +384,7 @@ export default function UsersPage() {
                           sx={{
                             fontWeight: "bold",
                             fontSize: "1.1rem",
-                            background: "linear-gradient(135deg, #fff, rgba(255,107,107,0.8))",
-                            WebkitBackgroundClip: "text",
-                            WebkitTextFillColor: "transparent",
-                            textShadow: "0 2px 4px rgba(0,0,0,0.1)",
+                            color: "#0f172a",
                           }}
                         >
                           {user.firstName} {user.lastName}
@@ -425,11 +397,8 @@ export default function UsersPage() {
                         sx={{
                           fontFamily: "monospace",
                           fontSize: "0.95rem",
-                          background: "linear-gradient(135deg, rgba(78, 205, 196, 0.8), rgba(69, 183, 209, 0.8))",
-                          WebkitBackgroundClip: "text",
-                          WebkitTextFillColor: "transparent",
+                          color: "#0f172a",
                           fontWeight: "600",
-                          textShadow: "0 1px 2px rgba(0,0,0,0.1)",
                         }}
                       >
                         {user.email}
@@ -440,24 +409,21 @@ export default function UsersPage() {
                       <Chip
                         label={user.gender}
                         size="small"
-                        className="pulse-animation"
                         sx={{
-                          background: user.gender === "male"
-                            ? "linear-gradient(135deg, var(--primary), var(--primary-dark))"
-                            : "linear-gradient(135deg, var(--secondary), var(--accent))",
-                          color: "white",
+                          background: "rgba(37, 99, 235, 0.12)",
+                          color: "#0f172a",
                           fontWeight: "bold",
                           textTransform: "capitalize",
                           fontSize: "0.9rem",
                           px: 2,
                           py: 1,
                           borderRadius: "20px",
-                          boxShadow: "0 4px 15px rgba(0, 0, 0, 0.2)",
-                          border: "2px solid rgba(255, 255, 255, 0.3)",
+                          boxShadow: "0 4px 12px rgba(15, 23, 42, 0.08)",
+                          border: "1px solid rgba(15, 23, 42, 0.08)",
                           transition: "var(--transition)",
-                          "&:hover": {
-                            transform: "scale(1.1) rotate(2deg)",
-                            boxShadow: "0 8px 25px rgba(0, 0, 0, 0.3)",
+                          '&:hover': {
+                            transform: "scale(1.03)",
+                            boxShadow: "0 6px 16px rgba(15, 23, 42, 0.12)",
                           },
                         }}
                       />
@@ -468,11 +434,8 @@ export default function UsersPage() {
                         sx={{
                           fontFamily: "monospace",
                           fontSize: "0.95rem",
-                          background: "linear-gradient(135deg, rgba(249, 202, 36, 0.8), rgba(255, 107, 107, 0.8))",
-                          WebkitBackgroundClip: "text",
-                          WebkitTextFillColor: "transparent",
+                          color: "#0f172a",
                           fontWeight: "600",
-                          textShadow: "0 1px 2px rgba(0,0,0,0.1)",
                         }}
                       >
                         {user.phone}
@@ -484,10 +447,7 @@ export default function UsersPage() {
                         sx={{
                           fontWeight: "bold",
                           fontSize: "1rem",
-                          background: "linear-gradient(135deg, rgba(255, 107, 107, 0.9), rgba(78, 205, 196, 0.9))",
-                          WebkitBackgroundClip: "text",
-                          WebkitTextFillColor: "transparent",
-                          textShadow: "0 1px 2px rgba(0,0,0,0.1)",
+                          color: "#0f172a",
                         }}
                       >
                         {user.company?.name}
@@ -513,12 +473,12 @@ export default function UsersPage() {
             onChange={(_, value) => setPage(value)}
             sx={{
               "& .MuiPaginationItem-root": {
-                color: "rgba(255, 255, 255, 0.7)",
+                color: "rgba(15, 23, 42, 0.78)",
                 "&.Mui-selected": {
-                  background: "linear-gradient(135deg, var(--primary), var(--primary-dark))",
+                  background: "var(--primary)",
                   color: "white",
                   "&:hover": {
-                    background: "linear-gradient(135deg, var(--primary-dark), var(--primary))",
+                    background: "#1d4ed8",
                   },
                 },
               },

@@ -40,9 +40,8 @@ export default function HomePage() {
       <AppBar
         position="static"
         sx={{
-          background: "rgba(255, 255, 255, 0.1)",
-          backdropFilter: "blur(20px)",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.2)",
+          background: "#ffffff",
+          borderBottom: "1px solid rgba(15, 23, 42, 0.08)",
           boxShadow: "none",
         }}
       >
@@ -55,9 +54,7 @@ export default function HomePage() {
           <Typography
             variant="h6"
             sx={{
-              background: "linear-gradient(135deg, #fff, #f0f0f0)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
+              color: "#0f172a",
               fontWeight: "bold",
             }}
           >
@@ -65,7 +62,6 @@ export default function HomePage() {
           </Typography>
 
           <Button
-            className="btn-gradient"
             variant="contained"
             sx={{
               borderRadius: "25px",
@@ -73,6 +69,11 @@ export default function HomePage() {
               py: 1,
               fontWeight: "bold",
               textTransform: "none",
+              backgroundColor: "var(--primary)",
+              color: "white",
+              '&:hover': {
+                backgroundColor: '#1d4ed8',
+              },
             }}
             onClick={() => router.push("/login")}
           >
@@ -96,10 +97,7 @@ export default function HomePage() {
               fontSize: { xs: "3rem", md: "4rem" },
               fontWeight: "900",
               mb: 3,
-              background: "linear-gradient(135deg, #fff, #e0e7ff)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              textShadow: "0 0 40px rgba(255, 255, 255, 0.5)",
+              color: "#0f172a",
             }}
           >
             Frontend Admin Dashboard
@@ -108,7 +106,7 @@ export default function HomePage() {
           <Typography
             variant="h6"
             sx={{
-              color: "rgba(255, 255, 255, 0.9)",
+              color: "rgba(15, 23, 42, 0.8)",
               mb: 5,
               fontSize: "1.2rem",
               maxWidth: "600px",
@@ -123,7 +121,6 @@ export default function HomePage() {
           <Button
             variant="contained"
             size="large"
-            className="btn-gradient pulse-animation"
             sx={{
               borderRadius: "30px",
               px: 4,
@@ -131,7 +128,11 @@ export default function HomePage() {
               fontSize: "1.1rem",
               fontWeight: "bold",
               textTransform: "none",
-              boxShadow: "0 8px 32px rgba(99, 102, 241, 0.3)",
+              backgroundColor: "var(--primary)",
+              color: "white",
+              '&:hover': {
+                backgroundColor: '#1d4ed8',
+              },
             }}
             onClick={() => router.push("/login")}
           >
@@ -163,8 +164,8 @@ export default function HomePage() {
                     height: 80,
                     mx: "auto",
                     mb: 3,
-                    background: "linear-gradient(135deg, var(--primary), var(--secondary))",
-                    boxShadow: "0 8px 32px rgba(99, 102, 241, 0.3)",
+                    background: "var(--primary)",
+                    boxShadow: "0 8px 20px rgba(37, 99, 235, 0.15)",
                   }}
                 >
                   🔐
@@ -174,15 +175,13 @@ export default function HomePage() {
                   sx={{
                     fontWeight: "bold",
                     mb: 2,
-                    background: "linear-gradient(135deg, var(--primary), var(--secondary))",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
+                    color: "#0f172a",
                   }}
                 >
                   Authentication
                 </Typography>
 
-                <Typography sx={{ color: "rgba(255, 255, 255, 0.8)", lineHeight: 1.6 }}>
+                <Typography sx={{ color: "rgba(15, 23, 42, 0.76)", lineHeight: 1.6 }}>
                   Secure login system with protected routes and token management.
                   Enterprise-grade security for your admin panel.
                 </Typography>
@@ -214,8 +213,8 @@ export default function HomePage() {
                     height: 80,
                     mx: "auto",
                     mb: 3,
-                    background: "linear-gradient(135deg, var(--accent), var(--primary))",
-                    boxShadow: "0 8px 32px rgba(16, 185, 129, 0.3)",
+                    background: "var(--primary)",
+                    boxShadow: "0 8px 20px rgba(37, 99, 235, 0.15)",
                   }}
                 >
                   👥
@@ -225,15 +224,13 @@ export default function HomePage() {
                   sx={{
                     fontWeight: "bold",
                     mb: 2,
-                    background: "linear-gradient(135deg, var(--accent), var(--primary))",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
+                    color: "#0f172a",
                   }}
                 >
                   Users Management
                 </Typography>
 
-                <Typography sx={{ color: "rgba(255, 255, 255, 0.8)", lineHeight: 1.6 }}>
+                <Typography sx={{ color: "rgba(15, 23, 42, 0.76)", lineHeight: 1.6 }}>
                   Search, paginate, and manage users with detailed profiles.
                   Advanced filtering and real-time updates.
                 </Typography>
@@ -265,8 +262,8 @@ export default function HomePage() {
                     height: 80,
                     mx: "auto",
                     mb: 3,
-                    background: "linear-gradient(135deg, var(--secondary), var(--accent))",
-                    boxShadow: "0 8px 32px rgba(245, 158, 11, 0.3)",
+                    background: "var(--primary)",
+                    boxShadow: "0 8px 20px rgba(37, 99, 235, 0.15)",
                   }}
                 >
                   📦
@@ -276,15 +273,13 @@ export default function HomePage() {
                   sx={{
                     fontWeight: "bold",
                     mb: 2,
-                    background: "linear-gradient(135deg, var(--secondary), var(--accent))",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
+                    color: "#0f172a",
                   }}
                 >
                   Products Management
                 </Typography>
 
-                <Typography sx={{ color: "rgba(255, 255, 255, 0.8)", lineHeight: 1.6 }}>
+                <Typography sx={{ color: "rgba(15, 23, 42, 0.76)", lineHeight: 1.6 }}>
                   Browse products, categories, pricing, and product details.
                   Comprehensive inventory management system.
                 </Typography>
