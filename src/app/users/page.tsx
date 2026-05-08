@@ -235,44 +235,61 @@ export default function UsersPage() {
         <Box sx={{ mb: 4 }} className="fade-in-up">
           <TextField
             fullWidth
-            label="Search Users"
+            label="🔍 Search Users"
             variant="outlined"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             sx={{
-              maxWidth: "500px",
+              maxWidth: "600px",
               mx: "auto",
               display: "block",
               "& .MuiOutlinedInput-root": {
-                backgroundColor: "var(--card-bg)",
-                backdropFilter: "blur(20px)",
-                borderRadius: "25px",
-                border: "1px solid rgba(255, 255, 255, 0.2)",
-                boxShadow: "var(--card-shadow)",
+                background: "rgba(255, 255, 255, 0.98) !important",
+                backdropFilter: "blur(25px) !important",
+                borderRadius: "30px !important",
+                border: "3px solid rgba(255, 107, 107, 0.4) !important",
+                boxShadow: "0 15px 45px rgba(0, 0, 0, 0.15), 0 0 20px rgba(255, 107, 107, 0.2) !important",
+                transition: "var(--transition) !important",
                 "& fieldset": {
-                  border: "none",
+                  border: "none !important",
                 },
                 "&:hover": {
-                  boxShadow: "0 8px 32px rgba(0, 0, 0, 0.1)",
+                  borderColor: "var(--primary) !important",
+                  boxShadow: "0 20px 60px rgba(255, 107, 107, 0.3), 0 0 30px rgba(255, 107, 107, 0.3) !important",
+                  transform: "translateY(-3px) scale(1.02) !important",
                 },
                 "&.Mui-focused": {
-                  boxShadow: "0 8px 32px rgba(99, 102, 241, 0.2)",
+                  borderColor: "var(--primary) !important",
+                  boxShadow: "0 0 0 4px rgba(255, 107, 107, 0.4), 0 25px 70px rgba(255, 107, 107, 0.3) !important",
+                  transform: "translateY(-5px) scale(1.03) !important",
                 },
               },
               "& .MuiInputLabel-root": {
-                color: "rgba(255, 255, 255, 0.7)",
+                color: "rgba(0, 0, 0, 0.8) !important",
+                fontWeight: "700 !important",
+                fontSize: "1.1rem !important",
                 "&.Mui-focused": {
-                  color: "var(--primary)",
+                  color: "var(--primary) !important",
+                  fontWeight: "800 !important",
                 },
               },
               "& .MuiOutlinedInput-input": {
-                color: "white",
+                color: "rgba(0, 0, 0, 0.9) !important",
+                fontWeight: "600 !important",
+                fontSize: "1.1rem !important",
+                padding: "16px 20px !important",
               },
             }}
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
-                  <Search sx={{ color: "rgba(255, 255, 255, 0.7)" }} />
+                  <Search
+                    sx={{
+                      color: "var(--primary) !important",
+                      fontSize: "1.5rem !important",
+                      mr: 1
+                    }}
+                  />
                 </InputAdornment>
               ),
             }}
@@ -281,12 +298,23 @@ export default function UsersPage() {
 
         <TableContainer
           component={Paper}
-          className="glass fade-in-up"
+          className="glass fade-in-up hover-lift"
           sx={{
             borderRadius: "var(--border-radius)",
             overflow: "hidden",
-            border: "1px solid rgba(255, 255, 255, 0.2)",
+            border: "2px solid rgba(255, 107, 107, 0.3)",
             boxShadow: "var(--card-shadow)",
+            position: "relative",
+            "&::before": {
+              content: '""',
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              height: "6px",
+              background: "linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--tertiary))",
+              borderRadius: "20px 20px 0 0",
+            },
           }}
         >
           <Table>
@@ -324,13 +352,34 @@ export default function UsersPage() {
                     sx={{
                       cursor: "pointer",
                       transition: "var(--transition)",
+                      position: "relative",
+                      "&::before": {
+                        content: '""',
+                        position: "absolute",
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        background: "linear-gradient(135deg, rgba(255, 107, 107, 0.05), rgba(78, 205, 196, 0.05))",
+                        opacity: 0,
+                        transition: "var(--transition)",
+                        borderRadius: "12px",
+                        margin: "4px",
+                      },
                       "&:hover": {
-                        backgroundColor: "rgba(255, 255, 255, 0.05)",
-                        transform: "scale(1.01)",
+                        backgroundColor: "transparent !important",
+                        transform: "translateY(-8px) scale(1.02)",
+                        boxShadow: "0 20px 40px rgba(255, 107, 107, 0.2), 0 10px 20px rgba(78, 205, 196, 0.1)",
+                        "&::before": {
+                          opacity: 1,
+                        },
                       },
                       "& td": {
                         borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
                         color: "rgba(255, 255, 255, 0.9)",
+                        fontWeight: "500",
+                        position: "relative",
+                        zIndex: 1,
                       },
                     }}
                     onClick={() => router.push(`/users/${user.id}`)}
@@ -338,22 +387,51 @@ export default function UsersPage() {
                     <TableCell>
                       <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
                         <Avatar
+                          className="float"
                           sx={{
                             background: "linear-gradient(135deg, var(--primary), var(--secondary))",
-                            width: 40,
-                            height: 40,
+                            width: 50,
+                            height: 50,
+                            fontSize: "1.2rem",
+                            fontWeight: "bold",
+                            boxShadow: "0 8px 25px rgba(255, 107, 107, 0.3)",
+                            border: "3px solid rgba(255, 255, 255, 0.2)",
+                            transition: "var(--transition)",
+                            "&:hover": {
+                              transform: "scale(1.2) rotate(5deg)",
+                              boxShadow: "0 15px 40px rgba(255, 107, 107, 0.5)",
+                            },
                           }}
                         >
                           {user.firstName[0]}{user.lastName[0]}
                         </Avatar>
-                        <Typography sx={{ fontWeight: "bold" }}>
+                        <Typography
+                          sx={{
+                            fontWeight: "bold",
+                            fontSize: "1.1rem",
+                            background: "linear-gradient(135deg, #fff, rgba(255,107,107,0.8))",
+                            WebkitBackgroundClip: "text",
+                            WebkitTextFillColor: "transparent",
+                            textShadow: "0 2px 4px rgba(0,0,0,0.1)",
+                          }}
+                        >
                           {user.firstName} {user.lastName}
                         </Typography>
                       </Box>
                     </TableCell>
 
                     <TableCell>
-                      <Typography sx={{ fontFamily: "monospace" }}>
+                      <Typography
+                        sx={{
+                          fontFamily: "monospace",
+                          fontSize: "0.95rem",
+                          background: "linear-gradient(135deg, rgba(78, 205, 196, 0.8), rgba(69, 183, 209, 0.8))",
+                          WebkitBackgroundClip: "text",
+                          WebkitTextFillColor: "transparent",
+                          fontWeight: "600",
+                          textShadow: "0 1px 2px rgba(0,0,0,0.1)",
+                        }}
+                      >
                         {user.email}
                       </Typography>
                     </TableCell>
@@ -362,6 +440,7 @@ export default function UsersPage() {
                       <Chip
                         label={user.gender}
                         size="small"
+                        className="pulse-animation"
                         sx={{
                           background: user.gender === "male"
                             ? "linear-gradient(135deg, var(--primary), var(--primary-dark))"
@@ -369,18 +448,48 @@ export default function UsersPage() {
                           color: "white",
                           fontWeight: "bold",
                           textTransform: "capitalize",
+                          fontSize: "0.9rem",
+                          px: 2,
+                          py: 1,
+                          borderRadius: "20px",
+                          boxShadow: "0 4px 15px rgba(0, 0, 0, 0.2)",
+                          border: "2px solid rgba(255, 255, 255, 0.3)",
+                          transition: "var(--transition)",
+                          "&:hover": {
+                            transform: "scale(1.1) rotate(2deg)",
+                            boxShadow: "0 8px 25px rgba(0, 0, 0, 0.3)",
+                          },
                         }}
                       />
                     </TableCell>
 
                     <TableCell>
-                      <Typography sx={{ fontFamily: "monospace" }}>
+                      <Typography
+                        sx={{
+                          fontFamily: "monospace",
+                          fontSize: "0.95rem",
+                          background: "linear-gradient(135deg, rgba(249, 202, 36, 0.8), rgba(255, 107, 107, 0.8))",
+                          WebkitBackgroundClip: "text",
+                          WebkitTextFillColor: "transparent",
+                          fontWeight: "600",
+                          textShadow: "0 1px 2px rgba(0,0,0,0.1)",
+                        }}
+                      >
                         {user.phone}
                       </Typography>
                     </TableCell>
 
                     <TableCell>
-                      <Typography sx={{ fontWeight: "bold" }}>
+                      <Typography
+                        sx={{
+                          fontWeight: "bold",
+                          fontSize: "1rem",
+                          background: "linear-gradient(135deg, rgba(255, 107, 107, 0.9), rgba(78, 205, 196, 0.9))",
+                          WebkitBackgroundClip: "text",
+                          WebkitTextFillColor: "transparent",
+                          textShadow: "0 1px 2px rgba(0,0,0,0.1)",
+                        }}
+                      >
                         {user.company?.name}
                       </Typography>
                     </TableCell>
